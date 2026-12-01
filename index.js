@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { versaoSegura } from './versaoMinimaWA.js'
 import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason,
@@ -147,7 +148,8 @@ let handingOff = false
 
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR)
-  const { version } = await fetchLatestBaileysVersion()
+  const { version: versaoLista } = await fetchLatestBaileysVersion()
+  const version = versaoSegura(versaoLista)
 
   const sock = makeWASocket({
     version,
